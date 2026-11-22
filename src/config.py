@@ -1,6 +1,12 @@
 from pydantic_settings import BaseSettings
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
+PROCESSED_DATA_DIR = PROJECT_ROOT / "data" / "processed"
+DEFAULT_PRODUCT_DATA_PATH = PROCESSED_DATA_DIR / "processed_products.csv" if (PROCESSED_DATA_DIR / "processed_products.csv").exists() else RAW_DATA_DIR / "product_information_dataset.csv"
+DEFAULT_ORDER_DATA_PATH = PROCESSED_DATA_DIR / "processed_orders.csv" if (PROCESSED_DATA_DIR / "processed_orders.csv").exists() else RAW_DATA_DIR / "order_data_dataset.csv"
+
 class Settings(BaseSettings):
     """Application settings"""
 
@@ -10,21 +16,14 @@ class Settings(BaseSettings):
     API_BASE_URL: str = "http://localhost:8000"
 
     # Data Paths
-    DATA_DIR: Path = Path(__file__).parent.parent / "data"
-    RAW_DATA_DIR: Path = DATA_DIR / "raw"
-    PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
+    DATA_DIR: Path = PROJECT_ROOT / "data"
+    RAW_DATA_DIR: Path = PROJECT_ROOT / "data" / "raw"
+    PROCESSED_DATA_DIR: Path = PROJECT_ROOT / "data" / "processed"
 
     # Use processed data if available, otherwise use raw data
-    PRODUCT_DATA_PATH: Path = (
-        PROCESSED_DATA_DIR / "processed_products.csv"
-        if (PROCESSED_DATA_DIR / "processed_products.csv").exists()
-        else RAW_DATA_DIR / "Product_Information_Dataset.csv"
-    )
-    ORDER_DATA_PATH: Path = (
-        PROCESSED_DATA_DIR / "processed_orders.csv"
-        if (PROCESSED_DATA_DIR / "processed_orders.csv").exists()
-        else RAW_DATA_DIR / "Order_Data_Dataset.csv"
-    )
+    PRODUCT_DATA_PATH: Path = DEFAULT_PRODUCT_DATA_PATH
+    ORDER_DATA_PATH: Path = DEFAULT_ORDER_DATA_PATH
+    EMBEDDING_CACHE_PATH: Path = PROJECT_ROOT / "data" / "processed" / "semantic_embeddings.npz"
 
     # Model Settings
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"

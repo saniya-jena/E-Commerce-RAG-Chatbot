@@ -40,8 +40,8 @@ def check_data_files():
     # Check for raw data files
     raw_dir = base_dir / 'data' / 'raw'
     raw_files = [
-        raw_dir / 'Product_Information_Dataset.csv',
-        raw_dir / 'Order_Data_Dataset.csv'
+        raw_dir / 'product_information_dataset.csv',
+        raw_dir / 'order_data_dataset.csv'
     ]
     
     # Check for processed data files

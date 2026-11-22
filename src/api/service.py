@@ -23,7 +23,7 @@ class CommerceService:
         # The application ships/runs with a locally cached model. Avoid Hub
         # retries on every startup when offline; fail clearly if it is absent.
         self.model = SentenceTransformer(settings.EMBEDDING_MODEL, local_files_only=True)
-        self.embedding_cache_path = settings.PROCESSED_DATA_DIR / "semantic_embeddings.npz"
+        self.embedding_cache_path = settings.EMBEDDING_CACHE_PATH
         self.embeddings = self._load_or_create_embeddings(settings)
 
     def _load_or_create_embeddings(self, settings: Settings) -> np.ndarray:

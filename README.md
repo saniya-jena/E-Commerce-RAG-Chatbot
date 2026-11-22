@@ -174,8 +174,8 @@ E-Commerce-RAG-Chatbot/
 │
 ├── data/
 │   ├── raw/
-│   │   ├── Product_Information_Dataset.csv
-│   │   └── Order_Data_Dataset.csv
+│   │   ├── product_information_dataset.csv
+│   │   └── order_data_dataset.csv
 │   │
 │   └── processed/                 # Generated and gitignored files
 │
@@ -557,8 +557,7 @@ Potential areas for further development include:
 GitHub: [@saniya-jena](https://github.com/saniya-jena)
 
 Repository: [Semantic E-Commerce Chatbot](https://github.com/saniya-jena/E-Commerce-RAG-Chatbot)
-"""
 
-output_path = "/mnt/data/README.md"
-pypandoc.convert_text(markdown, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
-print(f"Created: {output_path}")
+## Deployment
+
+See [Azure deployment preparation](azure_deployment.md) for the Container Apps and Static Web Apps guide.

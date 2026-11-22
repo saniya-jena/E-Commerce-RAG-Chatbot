@@ -207,8 +207,8 @@ def main():
     processed_dir = data_dir / 'processed'
     
     # Update paths to point to raw directory
-    product_path = raw_dir / 'Product_Information_Dataset.csv'
-    order_path = raw_dir / 'Order_Data_Dataset.csv'
+    product_path = raw_dir / 'product_information_dataset.csv'
+    order_path = raw_dir / 'order_data_dataset.csv'
     
     # Create processed directory if it doesn't exist
     processed_dir.mkdir(parents=True, exist_ok=True)

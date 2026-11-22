@@ -1,0 +1,14 @@
+.git
+.env
+.venv
+.modern-venv
+venv
+env
+frontend
+tests
+scripts
+__pycache__
+*.pyc
+data/processed
+*.npz
+*.log

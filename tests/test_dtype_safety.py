@@ -14,8 +14,8 @@ class DtypeSafetyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.products, cls.orders = load_datasets(
-            ROOT / 'data' / 'raw' / 'Product_Information_Dataset.csv',
-            ROOT / 'data' / 'raw' / 'Order_Data_Dataset.csv',
+            ROOT / 'data' / 'raw' / 'product_information_dataset.csv',
+            ROOT / 'data' / 'raw' / 'order_data_dataset.csv',
         )
 
     def test_text_nulls_do_not_change_numeric_dtypes(self):
