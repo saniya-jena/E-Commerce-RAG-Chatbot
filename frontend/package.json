@@ -1,0 +1,1 @@
+{"scripts":{"dev":"vite","build":"tsc -b && vite build"},"dependencies":{"axios":"latest","lucide-react":"latest","react":"latest","react-dom":"latest"},"devDependencies":{"@tailwindcss/vite":"latest","@types/react":"latest","@types/react-dom":"latest","@vitejs/plugin-react":"latest","tailwindcss":"latest","typescript":"latest","vite":"latest"},"type":"module"}

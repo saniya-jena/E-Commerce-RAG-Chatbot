@@ -6,7 +6,6 @@ Data preprocessing script for E-commerce RAG Chatbot
 import pandas as pd
 import numpy as np
 from pathlib import Path
-from sentence_transformers import SentenceTransformer
 import pickle
 from typing import Tuple, Dict
 import logging
@@ -33,9 +32,12 @@ def load_datasets(product_path: Path, order_path: Path) -> Tuple[pd.DataFrame, p
     logger.info(f"Product CSV columns: {product_df.columns.tolist()}")
     logger.info(f"Order CSV columns: {order_df.columns.tolist()}")
     
-    # Basic cleaning
-    product_df.fillna('', inplace=True)
-    order_df.fillna('', inplace=True)
+    # Empty strings are valid only for text fields. Pandas 3.x rejects '' in
+    # float columns, so leave numeric/date missing values untouched for their
+    # respective validation and conversion steps below.
+    for frame in (product_df, order_df):
+        text_columns = frame.select_dtypes(include=['object', 'string']).columns
+        frame[text_columns] = frame[text_columns].fillna('')
     
     return product_df, order_df
 
@@ -54,15 +56,15 @@ def preprocess_product_data(df: pd.DataFrame) -> pd.DataFrame:
     )
     
     # Clean numeric fields
-    df['Price'] = pd.to_numeric(df['price'], errors='coerce')
-    df['Rating'] = pd.to_numeric(df['average_rating'], errors='coerce')
-    df['Rating_Count'] = pd.to_numeric(df['rating_number'], errors='coerce')
+    df['price'] = pd.to_numeric(df['price'], errors='coerce')
+    df['average_rating'] = pd.to_numeric(df['average_rating'], errors='coerce')
+    df['rating_number'] = pd.to_numeric(df['rating_number'], errors='coerce')
     
     # Remove products with invalid prices or ratings
-    df = df[df['Price'].notna()]
-    df = df[df['Rating'].notna()]
-    df = df[df['Price'] > 0]
-    df = df[df['Rating'].between(0, 5)]
+    df = df[df['price'].notna()]
+    df = df[df['average_rating'].notna()]
+    df = df[df['price'] > 0]
+    df = df[df['average_rating'].between(0, 5)]
     
     # Create a unique product ID if not present
     if 'Product_ID' not in df.columns:
@@ -144,6 +146,7 @@ def create_embeddings(df: pd.DataFrame, model_name: str = "all-MiniLM-L6-v2") ->
     """
     Create embeddings for product descriptions
     """
+    from sentence_transformers import SentenceTransformer
     logger.info(f"Creating embeddings using {model_name}...")
     
     model = SentenceTransformer(model_name)

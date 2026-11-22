@@ -1,14 +1,42 @@
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Depends
 from typing import List, Dict, Any, Optional
 import pandas as pd
 from ...config import Settings
+from ..service import CommerceService, get_service
+from pydantic import BaseModel, Field
+from typing import Literal
 
 router = APIRouter()
 settings = Settings()
 
 # Load product data
 PRODUCT_DF = pd.read_csv(settings.PRODUCT_DATA_PATH)
-PRODUCT_DF.fillna('', inplace=True)
+PRODUCT_DF = PRODUCT_DF.rename(columns={
+    'title': 'Product_Title', 'description': 'Description',
+    'main_category': 'Category', 'price': 'Price',
+    'average_rating': 'Rating', 'parent_asin': 'Product_ID'
+})
+if 'Product_ID' not in PRODUCT_DF.columns:
+    PRODUCT_DF['Product_ID'] = range(1, len(PRODUCT_DF) + 1)
+for _column in ('Price', 'Rating'):
+    PRODUCT_DF[_column] = pd.to_numeric(PRODUCT_DF[_column], errors='coerce')
+# Do not fill numeric values with text; Pandas 3.x raises for float columns.
+_text_columns = PRODUCT_DF.select_dtypes(include=['object', 'string']).columns
+PRODUCT_DF[_text_columns] = PRODUCT_DF[_text_columns].fillna('')
+
+class SemanticSearchRequest(BaseModel):
+    query: str = Field(min_length=2, max_length=300)
+    category: Optional[str] = Field(default=None, max_length=120)
+    min_rating: Optional[float] = Field(default=None, ge=0, le=5)
+    max_price: Optional[float] = Field(default=None, gt=0)
+    sort_by: Literal['relevance', 'price', 'rating', 'title'] = 'relevance'
+    sort_order: Literal['asc', 'desc'] = 'desc'
+    limit: int = Field(default=12, ge=1, le=50)
+
+@router.post('/semantic-search')
+async def semantic_search(payload: SemanticSearchRequest, service: CommerceService = Depends(get_service)):
+    """Embedding-based product retrieval using the reusable MiniLM model."""
+    return {'items': service.semantic_search(payload.query, payload.category, payload.min_rating, payload.max_price, payload.sort_by, payload.sort_order, payload.limit)}
 
 @router.get("/search", response_model=List[Dict[str, Any]])
 async def search_products(

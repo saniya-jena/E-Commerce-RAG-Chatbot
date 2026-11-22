@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-from sentence_transformers import SentenceTransformer
 from typing import List, Dict, Any, Optional
 import logging
 
@@ -13,22 +12,19 @@ class ECommerceRAG:
                  order_dataset_path: str,
                  model_name: str = "all-MiniLM-L6-v2"):
         """Initialize RAG system"""
+        from sentence_transformers import SentenceTransformer
         self.product_df = pd.read_csv(product_dataset_path)
         self.order_df = pd.read_csv(order_dataset_path)
-        self.model = SentenceTransformer(model_name)
+        self.model = SentenceTransformer(model_name, local_files_only=True)
         self._preprocess_data()
         self._create_product_embeddings()
     
     def _preprocess_data(self):
         """Preprocess datasets"""
         # Fill NaN values by dtype to avoid warnings
-        for col in self.product_df.columns:
-            if self.product_df[col].dtype == 'object':
-                self.product_df[col] = self.product_df[col].fillna('')
-
-        for col in self.order_df.columns:
-            if self.order_df[col].dtype == 'object':
-                self.order_df[col] = self.order_df[col].fillna('')
+        for frame in (self.product_df, self.order_df):
+            text_columns = frame.select_dtypes(include=['object', 'string']).columns
+            frame[text_columns] = frame[text_columns].fillna('')
 
         # Handle both raw and processed product data formats
         if 'Product_Title' not in self.product_df.columns:

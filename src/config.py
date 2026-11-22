@@ -28,6 +28,12 @@ class Settings(BaseSettings):
 
     # Model Settings
     EMBEDDING_MODEL: str = "all-MiniLM-L6-v2"
+    ORDER_ACCESS_TOKEN: str = ""
+    SESSION_SECRET: str = ""
+    OLLAMA_URL: str = "http://localhost:11434"
+    OLLAMA_MODEL: str = "qwen3:1.7b"
+    OLLAMA_TIMEOUT_SECONDS: int = 15
+    CORS_ORIGINS: str = "http://localhost:5173"
 
     # Development Settings
     DEBUG: bool = True
