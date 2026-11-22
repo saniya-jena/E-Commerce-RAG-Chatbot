@@ -1,7 +1,3 @@
-import pypandoc
-
-markdown = r"""# Semantic E-Commerce Chatbot
-
 ## 1. Problem Statement
 
 Traditional e-commerce product discovery often depends on keyword matching. This can make it difficult for customers to find relevant products when they describe their needs in natural language or use terms that differ from product titles and descriptions.
