@@ -31,7 +31,8 @@ class Settings(BaseSettings):
     SESSION_SECRET: str = ""
     OLLAMA_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "qwen3:1.7b"
-    OLLAMA_TIMEOUT_SECONDS: int = 15
+    OLLAMA_TIMEOUT_SECONDS: int = 60
+    
     CORS_ORIGINS: str = "http://localhost:5173"
 
     # Development Settings
