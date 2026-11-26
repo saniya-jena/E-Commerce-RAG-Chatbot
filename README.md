@@ -248,12 +248,7 @@ Product embeddings are generated in batches and normalized before being stored i
 
 ### Similarity Calculation
 
-The query is encoded using the same model. Since both the query and product embeddings are normalized, their dot product represents cosine similarity:
-
-\[
-\operatorname{similarity}(q,p_i) =
-\frac{q \cdot p_i}{\|q\|\|p_i\|}
-\]
+The query is encoded using the same model. Since both the query and product embeddings are normalized, their dot product represents cosine similarity.
 
 The products are ranked by similarity, and the highest-ranked records are returned.
 
